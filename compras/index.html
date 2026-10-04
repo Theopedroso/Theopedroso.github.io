@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Central de Compras</title>
+<meta name="description" content="Sistema para profissionais de compras: cotações e comparação de preços, cadastro de fornecedores, pedidos de compra e indicadores — 100% no seu navegador, sem servidor.">
+<meta name="theme-color" content="#0a0b10">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+<div class="app">
+
+  <header class="hero">
+    <div class="hero-top">
+      <span class="hero-brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" class="icon"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h2.2l2.1 12.4a1.6 1.6 0 0 0 1.6 1.3h9.1a1.6 1.6 0 0 0 1.6-1.2L21.5 7H5.3"/></svg>
+        </span>
+        <span>Central de Compras
+          <small>Cotações, fornecedores, pedidos e indicadores</small>
+        </span>
+      </span>
+      <span class="hero-actions">
+        <button type="button" id="import-btn" class="icon-btn" aria-label="Importar backup" title="Importar backup">
+          <svg viewBox="0 0 24 24" class="icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <button type="button" id="export-btn" class="icon-btn" aria-label="Exportar backup" title="Exportar backup">
+          <svg viewBox="0 0 24 24" class="icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </button>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Alternar tema">
+          <svg viewBox="0 0 24 24" class="icon" id="theme-icon"></svg>
+        </button>
+      </span>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Seções">
+      <button type="button" class="tab active" data-tab="painel" role="tab">
+        <svg viewBox="0 0 24 24" class="icon"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+        Painel
+      </button>
+      <button type="button" class="tab" data-tab="cotacoes" role="tab">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 2 5-6"/></svg>
+        Cotações
+      </button>
+      <button type="button" class="tab" data-tab="fornecedores" role="tab">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg>
+        Fornecedores
+      </button>
+      <button type="button" class="tab" data-tab="pedidos" role="tab">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        Pedidos
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-painel" class="tab-panel"></section>
+    <section id="tab-cotacoes" class="tab-panel hidden"></section>
+    <section id="tab-fornecedores" class="tab-panel hidden"></section>
+    <section id="tab-pedidos" class="tab-panel hidden"></section>
+  </main>
+
+  <p class="footnote">
+    Tudo fica salvo só no seu navegador. Use o botão de exportar para guardar um backup.
+  </p>
+</div>
+
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h3 id="modal-title">—</h3>
+      <button type="button" class="icon-btn" id="modal-close" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" class="icon"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot" id="modal-foot"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="import-file" accept="application/json" class="hidden">
+
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -124,6 +124,26 @@ Endpoints usados por trás (todos exigem o header `x-admin-key`):
 
 ## Outras ferramentas neste repositório
 
+- **`compras/`**: sistema para profissionais da área de compras (serve a
+  qualquer segmento — indústria, varejo, serviços, setor público). Roda 100%
+  no navegador, sem servidor, publicado pelo GitHub Pages em `/compras/`. Tem
+  quatro módulos integrados:
+  - **Painel**: indicadores de total comprado, economia obtida nas cotações,
+    pedidos pendentes, fornecedores cadastrados, gastos por categoria e
+    próximas entregas (com alerta de atraso).
+  - **Cotações**: cadastra um item, lança o preço de vários fornecedores e
+    destaca automaticamente o mais barato e a economia; dá para gerar um
+    pedido direto da melhor oferta.
+  - **Fornecedores**: base com contato, categoria, condições de pagamento,
+    prazo de entrega, avaliação e observações.
+  - **Pedidos de compra**: registro com numeração automática, status
+    (aberto, aprovado, enviado, recebido, cancelado), previsão de entrega e
+    solicitante.
+
+  Os dados ficam salvos só no navegador (`localStorage`), com exportação e
+  importação de backup em JSON. Não tem link na home (acesse `/compras/`
+  diretamente). Há um botão "Carregar dados de exemplo" na primeira vez para
+  testar rapidamente.
 - **`financas/`** (recomendado): app pessoal de finanças que roda direto no
   navegador, publicado junto com o resto do site pelo GitHub Pages em
   `/financas/`. Controla salário, gastos por categoria (com gráfico),
